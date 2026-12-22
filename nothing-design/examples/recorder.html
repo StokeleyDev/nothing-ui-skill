@@ -95,7 +95,6 @@
     $("toggle").textContent = on ? "Пауза" : "Продолжить";
     $("state").textContent = on ? "Идёт запись" : "На паузе";
     $("live").hidden = !on;
-    $("live").style.display = on ? "" : "none";
   };
   $("mark").onclick = () => { marks++; $("marks").textContent = `${marks} ${{ one: "метка", few: "метки" }[plural.select(marks)] ?? "меток"}`; };
 </script>

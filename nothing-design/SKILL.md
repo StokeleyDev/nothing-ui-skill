@@ -9,7 +9,7 @@ description: >-
   Glyph Matrix toys, including Cyrillic interfaces. Do not use for generic UI or design
   requests that never mention Nothing.
 metadata:
-  version: "4.1.1"
+  version: "4.1.2"
 ---
 
 # Nothing Design
