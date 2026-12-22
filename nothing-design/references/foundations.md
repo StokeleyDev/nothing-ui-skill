@@ -40,6 +40,9 @@ Google. Before using any other font, confirm it covers the copy's script.
 - Do not set times or numbers in Doto: its zero is a diamond and its colon is two crosses.
 - Tight tracking suits large sans (-0.03em). Leave dot faces at 0, or the grid breaks.
 - Use tabular figures for anything that changes. Reserve width so timers do not jitter.
+- The Tick Dots `°` is one dot by design, at every size. It is not a rendering bug: do not
+  replace it with a 2x2 square or an SVG. Beside a dot temperature write `9°`, without `C`,
+  when the unit is shown elsewhere on the screen.
 - Set units smaller and in the text face: `04:27`, `68 %`, `21.5 °C`. Use the locale's
   separators: Russian writes `21,5 °C` and `1 240 ₽` with non-breaking spaces.
 - Russian runs 15-30% longer than English. Let labels wrap or shorten the wording; do not
