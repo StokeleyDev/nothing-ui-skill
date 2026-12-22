@@ -26,7 +26,7 @@ then checks its own work.
 
 ## Three editions
 
-<img src="docs/editions.png" alt="Three screens side by side: a black focus timer, a music player on frosted glass over a sunset, and a white product page for a dot clock" width="100%">
+<img src="docs/editions.png" alt="Three screens side by side: a black focus timer, a music player on frosted glass over a grey landscape, and a white product page for a dot clock" width="100%">
 
 | Classic | OS 5 | Store |
 |---|---|---|
