@@ -8,7 +8,8 @@ Values live in `assets/nothing.css`. This file explains how to choose between th
 |---|---|---|---|
 | Text and UI | **Geist** 400/500 | Latin, Cyrillic | Nothing OS 5.0's system typeface |
 | Data, short labels | **Geist Mono** 400/500 | Latin, Cyrillic | Tabular by nature |
-| Dot numerals, Latin words | **Doto** 600-900, `ROND` 100 | Latin only | Set `ROND` to 100: round dots. The default is square pixels |
+| Dot numerals | **Tick Dots**, bundled in `assets` | Digits and `: . , - − % ° /` | This skill's own font: 5x7 grid, equal digit widths |
+| Dot words in Latin | **Doto** 600-900, `ROND` 100 | Latin only | Set `ROND` to 100: round dots. The default is square pixels |
 | Dot words in Cyrillic, Greek, Hebrew, Arabic, Armenian | **Handjet** 300 | Wide | Set `"ELSH" 8, "ELGR" 1` for round dots. From 400 up they merge into strokes |
 
 Optional for a Latin-only Classic look: Space Grotesk with Space Mono. For scripts outside
@@ -34,8 +35,9 @@ Google. Before using any other font, confirm it covers the copy's script.
 | `--nd-small` | 14px | Secondary text |
 | `--nd-label` | 12px | Mono labels, +0.04em when uppercase |
 
-- Doto starts at 32px and Handjet at 56px; below that the dots merge. Weight changes dot
-  size: in Doto stay at 700 or more so digits hold together.
+- Tick Dots and Doto start at 32px, Handjet at 56px; below that the dots merge. Use Doto at
+  700 or more so letters hold together. Tick Dots has one weight.
+- Do not set times or numbers in Doto: its zero is a diamond and its colon is two crosses.
 - Tight tracking suits large sans (-0.03em). Leave dot faces at 0, or the grid breaks.
 - Use tabular figures for anything that changes. Reserve width so timers do not jitter.
 - Set units smaller and in the text face: `04:27`, `68 %`, `21.5 °C`. Use the locale's

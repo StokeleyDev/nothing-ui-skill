@@ -2,11 +2,11 @@
 
 ## Web
 
-Copy `assets/nothing.css` and load fonts from foundations.md. It follows the system theme;
+Copy `assets/nothing.css` and `assets/tick-dots.woff2` together, and load fonts from foundations.md. It follows the system theme;
 `data-theme="dark"` or `"light"` on `<html>` forces one. Add
 `<meta name="color-scheme" content="dark light">`. All classes and variables start with
 `nd-`, so it can live beside existing CSS. Set `lang` correctly: `lang="ru"` switches
-`.nd-dot` to Handjet, while `.nd-num` stays on Doto for digits.
+`.nd-dot` to Handjet, while `.nd-num` uses Tick Dots for digits in every language.
 
 ## React and Tailwind
 
@@ -41,7 +41,8 @@ for Doto. Import `glyph-matrix.js` in a client component only.
 
 ## Jetpack Compose
 
-Bundle the fonts in `res/font`. Turn dynamic colour off for Classic.
+Bundle the fonts in `res/font`; for numerals copy `assets/tick-dots.ttf` as
+`tick_dots.ttf`. Turn dynamic colour off for Classic.
 
 ```kotlin
 val NothingDark = darkColorScheme(
@@ -63,7 +64,9 @@ val NothingLight = lightColorScheme(
     surfaceTint = Color.Transparent,
 )
 
-@OptIn(ExperimentalTextApi::class)
+val TickDots = FontFamily(Font(R.font.tick_dots)) // numerals
+
+@OptIn(ExperimentalTextApi::class) // Latin dot words
 val Doto = FontFamily(Font(R.font.doto_variable, variationSettings =
     FontVariation.Settings(FontVariation.weight(800), FontVariation.Setting("ROND", 100f))))
 ```
@@ -76,19 +79,19 @@ the dot numeral rendered to a bitmap because Glance has no custom fonts; give it
 
 ## SwiftUI
 
-Add fonts to the target and `UIAppFonts`. Put colours in the asset catalog with Any and
+Add fonts to the target and `UIAppFonts`, with `assets/tick-dots.ttf` for numerals. Put colours in the asset catalog with Any and
 Dark variants, using the foundations table. Scale with Dynamic Type:
 
 ```swift
 Text("04:27")
-    .font(.custom("Doto", size: 96, relativeTo: .largeTitle))
+    .font(.custom("TickDots-Regular", size: 96, relativeTo: .largeTitle))
     .monospacedDigit()
     .minimumScaleFactor(0.6)
     .lineLimit(1)
 ```
 
 The PostScript name differs per file; list `UIFont.fontNames(forFamilyName:)` to confirm.
-Set `ROND` through `kCTFontVariationAttribute`, or ship a static instance. Use
+For Doto set `ROND` through `kCTFontVariationAttribute`, or ship a static instance. Use
 `.buttonStyle(.plain)` with your own shapes, `.easeOut(duration: 0.15)`, and check
 `accessibilityReduceMotion` and `accessibilityReduceTransparency`.
 

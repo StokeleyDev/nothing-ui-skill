@@ -9,7 +9,7 @@ description: >-
   Glyph Matrix toys, including Cyrillic interfaces. Do not use for generic UI or design
   requests that never mention Nothing.
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
 # Nothing Design
@@ -86,7 +86,7 @@ These are the usual results of "make it Nothing". Replace them:
 | Red buttons, red headings, red hover | Red only for a live or critical state |
 | Fake telemetry: `SYS.OK`, `v2.4.1`, coordinates | Delete it, or show something true and useful |
 | Tiny 10-11px grey text everywhere | 12px minimum, AA contrast |
-| Doto for a Russian headline (silently falls back) | Handjet for words, Doto for digits |
+| Doto for a Russian headline (silently falls back) | Handjet for words, Tick Dots for digits |
 | Nothing's logo or name on someone else's product | The user's own brand; borrow the language, not the identity |
 
 ## Hard limits
@@ -125,5 +125,6 @@ fonts to load, and the Nothing moment in a sentence or two.
 - [references/patterns.md](references/patterns.md): layouts per screen type, copy
 - [references/platforms.md](references/platforms.md): web, Tailwind, Compose, SwiftUI, Glyph Matrix SDK
 - [assets/nothing.css](assets/nothing.css): tokens and components, all editions, dark and light
+- `assets/tick-dots.woff2`, `.ttf`: the dot-matrix digit font, original and free to ship
 - [assets/glyph-matrix.js](assets/glyph-matrix.js): dependency-free `<glyph-matrix>` element
 - [examples/recorder.html](examples/recorder.html): complete Cyrillic screen to study for composition, not to copy

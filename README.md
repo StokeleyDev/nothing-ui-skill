@@ -40,7 +40,8 @@ then checks its own work.
 | `<glyph-matrix>` | Circular dot display, 25x25 or 13x13: progress, digits, bitmaps or your own drawing function |
 | `.nd-meter` | Segmented meter that fills in whole blocks |
 | `.nd-tile` | Quick toggles as pills and circles |
-| `.nd-num`, `.nd-dot` | Dot-matrix digits and words |
+| `.nd-num` | Tick Dots, an original dot-matrix digit font made for this skill |
+| `.nd-dot` | Dot-matrix words: Doto for Latin, Handjet for Cyrillic and more |
 | Controls | Buttons, switch, segmented control, text field, rows, frosted panel |
 
 No dependencies. Focus rings, reduced motion and high-contrast mode are included.
@@ -102,7 +103,7 @@ by Dominik Martin (MIT). Version 4 is a rewrite that keeps part of the original 
 ideas.
 
 Not affiliated with or endorsed by Nothing Technology Limited. Nothing's proprietary fonts
-and logos are not included. Colours, sizes and timings are not official values.
+and logos are not included; Tick Dots is inspired by that style and is not a Nothing font. Colours, sizes and timings are not official values.
 
 ## License
 

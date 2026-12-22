@@ -1,6 +1,15 @@
 /* Nothing Design 4: tokens and components.
    Theme: follows the system, or set data-theme="dark|light" on <html>.
-   Edition: Classic by default, or data-edition="os5|store" on <html>. */
+   Edition: Classic by default, or data-edition="os5|store" on <html>.
+   Keep tick-dots.woff2 next to this file. */
+
+@font-face {
+  font-family: "Tick Dots";
+  src: url("tick-dots.woff2") format("woff2");
+  font-weight: 100 900; /* one weight; the range stops fake bold */
+  font-display: swap;
+  unicode-range: U+20, U+25, U+2C-3A, U+A0, U+B0, U+2212;
+}
 
 :root {
   color-scheme: dark;
@@ -20,7 +29,7 @@
 
   --nd-sans: "Geist", system-ui, sans-serif;
   --nd-mono: "Geist Mono", ui-monospace, monospace;
-  --nd-dot-num: "Doto", "Geist Mono", monospace;
+  --nd-dot-num: "Tick Dots", "Doto", "Geist Mono", monospace;
   --nd-dot-word: "Doto", "Handjet", monospace;
 
   --nd-hero: clamp(4.5rem, 18vw, 10rem);
@@ -110,7 +119,7 @@ body.nd { margin: 0; min-height: 100dvh; }
 
 /* Dot-matrix: .nd-num for digits (every language), .nd-dot for words. */
 .nd-num, .nd-dot { color: var(--nd-text-strong); line-height: .9; letter-spacing: 0; }
-.nd-num { font-family: var(--nd-dot-num); font-weight: 800; font-variation-settings: "ROND" 100; font-variant-numeric: tabular-nums; }
+.nd-num { font-family: var(--nd-dot-num); font-weight: 800; margin-inline-start: -.05em; /* optical edge */ font-variation-settings: "ROND" 100; font-variant-numeric: tabular-nums; }
 .nd-dot { font-family: var(--nd-dot-word); font-weight: 800; font-variation-settings: "ROND" 100; }
 .nd-dot:lang(ru), .nd-dot:lang(uk), .nd-dot:lang(be), .nd-dot:lang(bg), .nd-dot:lang(sr),
 .nd-dot:lang(kk), .nd-dot:lang(el), .nd-dot:lang(he), .nd-dot:lang(ar), .nd-dot:lang(hy) {
