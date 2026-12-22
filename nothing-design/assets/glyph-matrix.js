@@ -1,4 +1,6 @@
 // <glyph-matrix>: circular dot display, no dependencies. Usage: references/components.md
+// Load with <script src> or import it for its side effect; works from file:// too.
+(() => {
 const DIGITS = {
   0: "111101101101111", 1: "010110010010111", 2: "111001111100111", 3: "111001111001111",
   4: "101101111001001", 5: "111100111001111", 6: "111100111101111", 7: "111001001001001",
@@ -8,7 +10,7 @@ const DIGITS = {
 const NS = "http://www.w3.org/2000/svg";
 const Base = globalThis.HTMLElement ?? class {};
 
-export class GlyphMatrix extends Base {
+class GlyphMatrix extends Base {
   static observedAttributes = ["size", "progress", "text", "label"];
 
   connectedCallback() { this.#build(); }
@@ -84,3 +86,4 @@ export class GlyphMatrix extends Base {
 }
 
 globalThis.customElements?.get("glyph-matrix") ?? globalThis.customElements?.define("glyph-matrix", GlyphMatrix);
+})();

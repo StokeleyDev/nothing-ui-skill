@@ -11,7 +11,7 @@ instrument. Works with Claude Code, Google Antigravity and other agents that rea
 <sub>Built with the skill's own CSS and components. The picture follows your GitHub theme.
 Source: [docs/board.html](docs/board.html)</sub>
 
-[Install](#install) · [Three editions](#three-editions) · [Components](#components) · [Checker](#checker) · [Cyrillic](#cyrillic-that-works)
+[Install](#install) · [Three editions](#three-editions) · [Components](#components) · [Checker](#checker) · [Cyrillic](#cyrillic-that-works) · [Examples](#examples)
 
 ## Try asking
 
@@ -83,7 +83,14 @@ to a system font. The skill picks fonts that cover it, and the checker catches t
   <img src="docs/cyrillic-dark.png" alt="The same Russian word twice: in a heavy system font when only Doto is set, and in round dots with this skill" width="100%">
 </picture>
 
-A complete Russian screen: [recorder.html](nothing-design/examples/recorder.html).
+## Examples
+
+Complete pages with working controls. Open them in a browser, or read the source.
+
+| [Product page](nothing-design/examples/product.html) | [Café dashboard](nothing-design/examples/dashboard.html) | [Voice recorder](nothing-design/examples/recorder.html) |
+|---|---|---|
+| ![White product page with a large round dot display showing the time](docs/example-product.png) | ![Black tile dashboard led by a dot-matrix sales number](docs/example-dashboard.png) | ![Russian voice recorder with a dot-matrix timer](docs/example-recorder.png) |
+| Store. The clock face is live: time, timer, moon | Classic. Tiles you can act on | Classic, in Russian |
 
 ## Install
 

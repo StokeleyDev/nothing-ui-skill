@@ -9,7 +9,7 @@ description: >-
   Glyph Matrix toys, including Cyrillic interfaces. Do not use for generic UI or design
   requests that never mention Nothing.
 metadata:
-  version: "4.1.2"
+  version: "4.2.0"
 ---
 
 # Nothing Design
@@ -34,6 +34,9 @@ All paths below are relative to this file's folder.
    its tokens), or from [platforms](references/platforms.md) elsewhere. Read
    [components](references/components.md) for the parts you use and
    [patterns](references/patterns.md) for the screen type.
+   Derive the layout from the sentence in step 4. Open an example only to check finish or
+   markup. If your page has the same blocks in the same order as an example, change the
+   arrangement, unless the task really is that screen.
 6. **Verify** with the gate at the end. Fix what fails before you present it.
 
 For a **review**, skip building: run the gate on the existing UI and report findings in
@@ -127,4 +130,7 @@ fonts to load, and the Nothing moment in a sentence or two.
 - [assets/nothing.css](assets/nothing.css): tokens and components, all editions, dark and light
 - `assets/tick-dots.woff2`, `.ttf`: the dot-matrix digit font, original and free to ship
 - [assets/glyph-matrix.js](assets/glyph-matrix.js): dependency-free `<glyph-matrix>` element
-- [examples/recorder.html](examples/recorder.html): complete Cyrillic screen to study for composition, not to copy
+- Examples, one per kind of screen. They show the level of finish, **not a layout to reuse**:
+  - [examples/recorder.html](examples/recorder.html): instrument, Classic, Russian
+  - [examples/dashboard.html](examples/dashboard.html): tiles with actions, Classic
+  - [examples/product.html](examples/product.html): landing page, Store

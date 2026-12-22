@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-edition="store" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dot clock</title>
+<!-- Store edition, fictional product. Sentence: the visitor comes to find out what this
+     clock does, so they first see it working; the Nothing moment is the live display.
+     There is no product photo, so the page shows the real display instead of faking one. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,800&family=Geist:wght@300..500&family=Geist+Mono:wght@400..500&display=swap">
+<link rel="stylesheet" href="../assets/nothing.css">
+<style>
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 24px; }
+  .bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-transform: uppercase; color: var(--nd-text-strong); }
+  .bar a:hover { text-decoration: underline; }
+  .bar nav { display: flex; gap: 24px; }
+  .stage { background: #000; color: #fff; display: grid; place-items: center; padding: 40px 24px; }
+  .stage glyph-matrix { color: #fff; width: min(100%, 72vh); max-width: 640px; }
+  .intro { padding: 32px 24px 56px; display: grid; gap: 24px; align-content: end; }
+  .intro h1 { font-size: clamp(3.5rem, 17vw, 6.5rem); line-height: .85; }
+  .lead { font-size: 1.25rem; line-height: 1.4; max-width: 26ch; }
+  .intro .nd-segments { max-width: 360px; }
+  .buy { display: flex; align-items: center; gap: 20px; }
+  .claim { padding: 96px 24px; font-size: clamp(2rem, 6.4vw, 5.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -.04em; color: var(--nd-text-strong); max-width: 15ch; }
+  .specs { padding: 0 24px 96px; display: grid; gap: 24px; }
+  .specs dl { border-top: 1px solid var(--nd-line); }
+  .specs dl > div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--nd-line); }
+  .specs dt { color: var(--nd-text-muted); }
+  footer { background: #000; color: #fff; padding: 40px 24px; display: flex; justify-content: space-between; gap: 24px; }
+  @media (min-width: 900px) {
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); min-height: calc(100vh - 64px); }
+    .stage { order: 2; } .intro { padding: 40px 24px 40px; }
+    .intro h1 { font-size: clamp(4.5rem, 8vw, 7rem); }
+    .claim { padding: 160px 24px; }
+    .specs { grid-template-columns: 1fr 1.35fr; }
+  }
+</style>
+</head>
+<body class="nd">
+<header class="bar nd-label"><a href="#top">Dot clock</a><nav aria-label="Page"><a href="#specs">Specs</a><a href="#buy">Buy</a></nav></header>
+<main id="top">
+  <section class="hero">
+    <div class="stage"><glyph-matrix size="25" id="face" text="12:45" label="Clock face"></glyph-matrix></div>
+    <div class="intro">
+      <h1 class="nd-dot">dot<br>clock</h1>
+      <p class="lead">A desk clock with 489 lights and nothing to scroll.</p>
+      <fieldset class="nd-segments">
+        <legend class="nd-sr">Try a face</legend>
+        <label><input type="radio" name="face" value="time" checked><span>Time</span></label>
+        <label><input type="radio" name="face" value="timer"><span>Timer</span></label>
+        <label><input type="radio" name="face" value="moon"><span>Moon</span></label>
+      </fieldset>
+      <p class="nd-small nd-muted" id="about" role="status"></p>
+      <div class="buy" id="buy"><button class="nd-btn nd-btn--primary" id="add">Add to bag</button><span>$129</span></div>
+    </div>
+  </section>
+  <p class="claim">No app. No account. It tells the time.</p>
+  <section class="specs" id="specs">
+    <h2 class="nd-heading">Specs</h2>
+    <dl>
+      <div><dt>Display</dt><dd>489 white LEDs on a 25 by 25 grid</dd></div>
+      <div><dt>Size</dt><dd>98 mm across, 24 mm deep</dd></div>
+      <div><dt>Power</dt><dd>USB-C, 1.5 W at full brightness</dd></div>
+      <div><dt>Night</dt><dd>Dims to one light per minute</dd></div>
+      <div><dt>In the box</dt><dd>Clock, 1.5 m cable, one sheet of paper</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="nd-label--caps nd-data nd-small"><span>Dot clock</span><span>Example page</span></footer>
+<script src="../assets/glyph-matrix.js"></script>
+<script>
+  const face = document.getElementById("face"), about = document.getElementById("about");
+  const faces = {
+    time() {
+      const t = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      face.setAttribute("text", t); face.setAttribute("label", `Clock face showing ${t}`);
+      about.textContent = "Your time, right now.";
+    },
+    // A ring that empties clockwise: 16 of 25 minutes left.
+    timer() {
+      face.draw((x, y, n) => {
+        const dx = x - (n - 1) / 2, dy = y - (n - 1) / 2, r = Math.hypot(dx, dy);
+        const turn = (Math.atan2(dx, -dy) / (2 * Math.PI) + 1) % 1;
+        return r > n * .34 && turn < 16 / 25 ? 1 : 0;
+      });
+      face.setAttribute("aria-label", "Timer ring, 16 of 25 minutes left");
+      about.textContent = "Each light on the ring is time you still have.";
+    },
+    // Today's phase from the mean lunar month, counted from a known new moon.
+    moon() {
+      const age = ((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588) % 1;
+      const lit = Math.round((1 - Math.cos(2 * Math.PI * age)) * 50);
+      face.draw((x, y, n) => {
+        const R = n * .42, dx = x - (n - 1) / 2, dy = y - (n - 1) / 2;
+        if (Math.hypot(dx, dy) > R) return 0;
+        const edge = Math.cos(2 * Math.PI * age) * Math.sqrt(R * R - dy * dy);
+        return (age < .5 ? dx > edge : dx < -edge) ? 1 : .18;
+      });
+      face.setAttribute("aria-label", `Moon, ${lit} percent lit`);
+      about.textContent = `Tonight's moon is ${lit} % lit.`;
+    },
+  };
+  let current = "time";
+  const show = () => faces[current]();
+  document.querySelectorAll("[name=face]").forEach((i) => i.addEventListener("change", () => { current = i.value; show(); }));
+  show();
+  setInterval(() => { if (current === "time") show(); }, 5000);
+  const add = document.getElementById("add");
+  add.onclick = () => { add.textContent = "In your bag"; setTimeout(() => { add.textContent = "Add to bag"; }, 2000); };
+</script>
+</body>
+</html>

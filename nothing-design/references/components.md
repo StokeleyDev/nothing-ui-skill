@@ -62,6 +62,7 @@ Good for one bounded quantity: temperature, volume, timer. If it can be set, bac
 
 ## Glyph matrix `<glyph-matrix>`
 
+Load `assets/glyph-matrix.js` with a plain `<script src>`, or import it in a bundler.
 Circular LED grid, 25x25 or 13x13. Best for level, countdown, progress, a small symbol.
 - `<glyph-matrix size="25" progress="0.6" label="60 % charged">`
 - `<glyph-matrix size="25" text="42" label="42 minutes">` for digits, `:`, `-` and `%`

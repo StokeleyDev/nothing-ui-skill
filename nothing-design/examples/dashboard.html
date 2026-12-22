@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Corner Café, today</title>
+<!-- Classic edition. Sentence: the owner comes to see whether today is going well and what
+     needs doing, so they first see today's sales; the Nothing moment is that number.
+     Nothing is critical right now, so there is no red. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..500&family=Geist+Mono:wght@400..500&display=swap">
+<link rel="stylesheet" href="../assets/nothing.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1280px; margin: 0 auto; padding: 20px; }
+  .grid > * { grid-column: 1 / -1; min-width: 0; }
+  .nd-card { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .sales { padding: 12px 4px 40px; display: flex; flex-direction: column; gap: 20px; }
+  .sales .sum { font-size: clamp(5.5rem, 30vw, 12.5rem); white-space: nowrap; }
+  .sales .note { font-size: 1.25rem; line-height: 1.35; max-width: 28ch; }
+  .grid > .half { grid-column: auto; }
+  .hours { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; min-height: 132px; }
+  .hours div { display: grid; gap: 6px; justify-items: center; }
+  .hours i { width: 100%; background: var(--nd-text-muted); }
+  .hours .now i { background: var(--nd-text-strong); }
+  .hours .next i { background: none; border: 1px dashed var(--nd-outline); }
+  .queue { flex: 1; }
+  .queue li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 72px; }
+  .stock .nd-btn { margin-top: auto; }
+  .nd-tile { border-radius: var(--nd-r-tile); min-height: 128px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 20px; }
+  .shift { min-height: 128px; justify-content: space-between; padding: 20px; }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto 1fr 148px; padding: 32px; min-height: min(100vh, 740px); }
+    .grid > .sales { grid-area: 1 / 1 / 3 / 3; padding: 8px 4px; }
+    .sales .sum { font-size: clamp(8.5rem, 16vw, 13rem); margin-block: auto 0; }
+    .grid > .busy { grid-area: 1 / 3 / 2 / 5; }
+    .grid > .wait { grid-area: 2 / 3 / 4 / 4; }
+    .grid > .stock { grid-area: 2 / 4 / 4 / 5; }
+    .grid > .online { grid-area: 3 / 1; } .grid > .shift { grid-area: 3 / 2; }
+  }
+</style>
+</head>
+<body class="nd">
+<main class="grid">
+  <section class="sales">
+    <div><h1 class="nd-heading">Corner Café</h1><p class="nd-muted">Tuesday, 14:00</p></div>
+    <p class="nd-num sum" aria-label="Sales today: 1,284 dollars">1,284</p>
+    <p class="note"><span class="nd-muted">Dollars today.</span> That is 12 % more than a usual Tuesday by this time.</p>
+  </section>
+
+  <section class="nd-card busy">
+    <div class="top"><h2 class="nd-heading">Busiest at 9</h2><span class="nd-small nd-muted">Orders per hour</span></div>
+    <div class="hours" id="hours" role="img" aria-label="Orders per hour: 14 at 8, 31 at 9, 22 at 10, 16 at 11, 24 at 12, 27 at 13, 9 so far at 14. Expected: 15, 18, 20, 12, 6 until 19."></div>
+  </section>
+
+  <section class="nd-card wait">
+    <div class="top"><h2 class="nd-heading">Waiting</h2><span class="nd-data" id="count" role="status">4 orders</span></div>
+    <ul class="nd-rows queue" id="queue">
+      <li><span>Flat white, bun<br><span class="nd-small nd-muted">Ana, 4 min</span></span><button class="nd-btn nd-btn--round" aria-label="Ana's order is ready"></button></li>
+      <li><span>Two filters<br><span class="nd-small nd-muted">Leo, 2 min</span></span><button class="nd-btn nd-btn--round" aria-label="Leo's order is ready"></button></li>
+      <li><span>Oat latte<br><span class="nd-small nd-muted">Sam, 1 min</span></span><button class="nd-btn nd-btn--round" aria-label="Sam's order is ready"></button></li>
+      <li><span>Espresso, cookie<br><span class="nd-small nd-muted">Kim, just now</span></span><button class="nd-btn nd-btn--round" aria-label="Kim's order is ready"></button></li>
+    </ul>
+  </section>
+
+  <section class="nd-card stock">
+    <div><h2 class="nd-heading">Oat milk</h2><p class="nd-muted">Enough until about 16:00</p></div>
+    <div class="nd-meter" role="meter" aria-label="Oat milk cartons" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3" style="--segments:12;--value:.25"></div>
+    <p id="cartons" role="status"><span class="nd-data">3 of 12 cartons</span></p>
+    <button class="nd-btn nd-btn--primary" id="order">Order 12 more</button>
+  </section>
+
+  <button class="nd-tile online half" id="online" aria-pressed="true"><span class="nd-heading" style="color:inherit">Online orders</span><span id="onlineState">Open</span></button>
+  <section class="nd-card shift half"><h2 class="nd-heading">On shift</h2><p>Mira, Jon<br><span class="nd-small nd-muted">Mira leaves at 16:00</span></p></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const orders = [14, 31, 22, 16, 24, 27, 9, 15, 18, 20, 12, 6];
+  $("hours").innerHTML = orders.map((n, i) => `<div class="${i === 6 ? "now" : i > 6 ? "next" : ""}"><i style="height:${n * 3}px"></i><span class="nd-label">${i + 8}</span></div>`).join("");
+  $("queue").querySelectorAll("button").forEach((b) => {
+    b.innerHTML = '<svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    b.onclick = () => {
+      const row = b.closest("li"), next = (row.nextElementSibling ?? row.previousElementSibling)?.querySelector("button");
+      row.remove(); next?.focus();
+      const n = $("queue").children.length;
+      $("count").textContent = n ? `${n} order${n > 1 ? "s" : ""}` : "None";
+      if (!n) $("queue").innerHTML = '<li class="nd-muted">New orders appear here.</li>';
+    };
+  });
+  $("order").onclick = () => { $("order").textContent = "Ordered"; $("order").disabled = true; $("cartons").innerHTML = '<span class="nd-data">3 of 12 cartons</span><br>12 more arrive at 15:30'; };
+  $("online").onclick = () => {
+    const open = $("online").getAttribute("aria-pressed") !== "true";
+    $("online").setAttribute("aria-pressed", open); $("onlineState").textContent = open ? "Open" : "Paused";
+  };
+</script>
+</body>
+</html>
