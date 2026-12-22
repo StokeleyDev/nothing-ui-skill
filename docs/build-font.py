@@ -8,7 +8,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 # Rows top to bottom, "#" is a dot. Every digit is 5 dots wide, so timers do not jitter.
 GLYPHS = {'0':'.###. #...# #...# #...# #...# #...# .###.','1':'..#.. .##.. ..#.. ..#.. ..#.. ..#.. ..#..','2':'.###. #...# ....# ..##. .#... #.... #####','3':'.###. #...# ....# ..##. ....# #...# .###.',
 '4':'...#. ..##. .#.#. #..#. ##### ...#. ...#.','5':'##### #.... ####. ....# ....# #...# .###.','6':'..##. .#... #.... ####. #...# #...# .###.','7':'##### ....# ...#. ...#. ..#.. ..#.. ..#..',
-'8':'.###. #...# #...# .###. #...# #...# .###.','9':'.###. #...# #...# .#### ....# ...#. .##..',':':'. . # . # . .','.':'. . . . . . #',',':'... ... ... ... ... .#. #..','-':'... ... ... ### ... ... ...','%':'#...# ...#. ...#. ..#.. .#... .#... #...#','°':'## ## .. .. .. .. ..','/':'....# ...#. ...#. ..#.. .#... .#... #....',' ':'.. .. .. .. .. .. ..'}
+'8':'.###. #...# #...# .###. #...# #...# .###.','9':'.###. #...# #...# .#### ....# ...#. .##..',':':'. . # . # . .','.':'. . . . . . #',',':'... ... ... ... ... .#. #..','-':'... ... ... ### ... ... ...','%':'#...# ...#. ...#. ..#.. .#... .#... #...#','°':'# . . . . . .','/':'....# ...#. ...#. ..#.. .#... .#... #....',' ':'.. .. .. .. .. .. ..'}
 GLYPHS['\u2212'] = GLYPHS['-']   # true minus
 GLYPHS['\u00a0'] = GLYPHS[' ']   # non-breaking space
 
@@ -31,7 +31,7 @@ def build(name,G,dx,dy,d,file):
     fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(order); fb.setupCharacterMap({ord(c):n for c,n in names.items()}); fb.setupGlyf(gl)
     hm={k:(w,fb.font['glyf'][k].xMin if fb.font['glyf'][k].numberOfContours>0 else 0) for k,(w,_) in hm.items()}
     fb.setupHorizontalMetrics(hm); fb.setupHorizontalHeader(ascent=850,descent=-150)
-    fb.setupNameTable({'familyName':name,'styleName':'Regular','fullName':name,'psName':'TickDots-Regular','uniqueFontIdentifier':'TickDots-1.0','version':'Version 1.0','licenseDescription':'MIT'}); fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,usWinAscent=850,usWinDescent=150,sCapHeight=H); fb.setupPost()
+    fb.setupNameTable({'familyName':name,'styleName':'Regular','fullName':name,'psName':'TickDots-Regular','uniqueFontIdentifier':'TickDots-1.1','version':'Version 1.1','licenseDescription':'MIT'}); fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,usWinAscent=850,usWinDescent=150,sCapHeight=H); fb.setupPost()
     fb.save(file + ".ttf")
     fb.font.flavor = "woff2"
     fb.save(file + ".woff2")
