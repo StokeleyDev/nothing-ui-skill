@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edition</title>
+<!-- One panel of editions.png. ?e=classic|os5|store -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,400..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Handjet:ELGR,ELSH,wght@1,8,300&display=swap">
+<link rel="stylesheet" href="../nothing-design/assets/nothing.css">
+<style>
+  body.nd { height: 100vh; overflow: hidden; }
+  .view { display: none; height: 100vh; padding: 28px; flex-direction: column; }
+  [data-edition="classic"] .classic, [data-edition="os5"] .os5, [data-edition="store"] .store { display: flex; }
+  .classic .nd-num { font-size: 121px; margin: auto 0 20px -4px; white-space: nowrap; }
+  .controls { display: flex; gap: 12px; margin: 36px 0 28px; }
+  .controls .nd-btn:first-child { flex: 1; min-height: 56px; }
+  .os5 { justify-content: flex-end; gap: 12px; position: relative; isolation: isolate; }
+  .os5 svg.art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .os5 .nd-card { padding: 22px; border-radius: 28px; }
+  .os5 .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .track { height: 4px; border-radius: 4px; margin: 20px 0 8px; background: linear-gradient(90deg, var(--nd-text-strong) 38%, var(--nd-outline) 38%); /* nd-ignore: hard-stop progress */ }
+  .store glyph-matrix { max-width: 270px; margin: 12px auto auto; }
+  .store .nd-dot { font-size: 46px; margin-bottom: 14px; }
+  .store .buy { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+</style></head>
+<body class="nd">
+<main class="view classic">
+  <h1 class="nd-heading">Deep work</h1><p class="nd-muted">Second of four sessions</p>
+  <p class="nd-num">18:40</p>
+  <div class="nd-meter" role="meter" aria-label="Session" aria-valuemin="0" aria-valuemax="25" aria-valuenow="6.3" style="--segments:20;--value:.25"></div>
+  <div class="controls"><button class="nd-btn nd-btn--primary">Pause</button><button class="nd-btn nd-btn--round" aria-label="Skip"><svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 10 7-10 7zM19 5v14"/></svg></button></div>
+  <label class="nd-row"><span>Silence notifications</span><input class="nd-switch" type="checkbox" role="switch" checked></label>
+</main>
+<main class="view os5">
+  <svg class="art" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="560" fill="#C9633A"/><circle cx="270" cy="170" r="105" fill="#F2C9A0"/><path d="M0 330 90 250l80 70 70-50 160 110v180H0z" fill="#7A2F2A"/><path d="m0 430 120-70 90 60 90-40 100 60v120H0z" fill="#33181F"/></svg>
+  <section class="nd-card nd-frost"><p class="line"><span><strong class="nd-heading">Red Hills</strong><br><span class="nd-small">Field recording</span></span><button class="nd-btn nd-btn--primary nd-btn--round" aria-label="Pause"><svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></p><div class="track"></div><p class="line nd-label"><span>2:14</span><span>5:52</span></p></section>
+  <section class="nd-card nd-frost line"><span>Sunset at 18:42<br><span class="nd-small">Degrees, clear sky</span></span><span class="nd-num" style="font-size:56px">24</span></section>
+</main>
+<main class="view store">
+  <glyph-matrix size="25" text="12:45" label="Clock face showing 12:45"></glyph-matrix>
+  <h1 class="nd-dot">dot clock</h1>
+  <p>A desk clock with 489 lights and no notifications.</p>
+  <div class="buy"><span>$129</span><button class="nd-btn nd-btn--primary">Add to bag</button></div>
+</main>
+<script type="module" src="../nothing-design/assets/glyph-matrix.js"></script>
+<script>
+  const e = new URLSearchParams(location.search).get("e") ?? "classic";
+  document.documentElement.dataset.edition = e;
+  document.documentElement.dataset.theme = e === "store" ? "light" : "dark";
+</script>
+</body></html>

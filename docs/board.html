@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component board</title>
+<!-- Source of board-dark.png and board-light.png. ?theme=dark|light -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,400..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Handjet:ELGR,ELSH,wght@1,8,300&display=swap">
+<link rel="stylesheet" href="../nothing-design/assets/nothing.css">
+<style>
+  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 176px 176px 90px 216px; gap: 12px; max-width: 1280px; margin: 0 auto; padding: 32px; background: var(--nd-bg); border-radius: 40px; }
+  body.nd { background: transparent; min-height: 0; }
+  .board > * { min-width: 0; }
+  .nd-card { display: flex; flex-direction: column; padding: 24px; border-radius: 28px; }
+  .clock { grid-column: 1 / 3; grid-row: 1 / 3; background: none; padding: 8px 0 24px; justify-content: space-between; }
+  .clock .nd-num { font-size: 196px; margin-left: -7px; white-space: nowrap; }
+  .tall { grid-row: span 2; }
+  .c3 { grid-column: 3; } .c4 { grid-column: 4; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .big { font-size: 28px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; color: var(--nd-text-strong); }
+  glyph-matrix { max-width: 226px; margin: 0 auto; }
+  .dial { display: block; width: 226px; margin: 0 auto; }
+  .nd-tile { min-height: 90px; padding: 14px 28px; gap: 18px; }
+  .nd-tile small { display: block; font-size: 14px; opacity: .72; }
+  .pair { display: flex; gap: 12px; }
+  .pair .nd-tile--round { width: 90px; height: 90px; min-height: 0; padding: 0; flex: none; }
+  .steps { grid-column: 1 / 3; }
+  .steps .nd-meter { height: 28px; margin-top: auto; }
+  .state { display: flex; align-items: center; gap: 10px; }
+  .wave { flex: 1; display: flex; align-items: center; gap: 3px; margin: 14px 0; }
+  .wave i { flex: 1; border-radius: 9px; background: var(--nd-text-muted); }
+  .sleep { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; margin: 14px 0 0; }
+  .sleep div { display: grid; gap: 4px; justify-items: center; }
+  .sleep b { width: 14px; height: 14px; border-radius: 50%; background: var(--nd-text-muted); }
+  .sleep .top b { background: var(--nd-text-strong); }
+  .sleep .nd-label { margin-top: 6px; }
+</style></head>
+<body class="nd">
+<main class="board">
+  <section class="nd-card clock"><p class="nd-num">07:24</p><p class="big">Leave in 18 minutes<br><span class="nd-muted">Rain until nine, take the metro</span></p></section>
+
+  <section class="nd-card tall c3"><glyph-matrix size="25" progress="0.68" label="Battery 68 %"></glyph-matrix><p class="foot"><span class="big">68 %</span><span class="nd-small nd-muted">Full at 08:10</span></p></section>
+
+  <section class="nd-card tall c4"><svg class="dial" viewBox="0 0 226 226" role="img" aria-label="Heating set to 21.5 degrees" id="dial"></svg><p class="foot"><span class="big">Heating</span><span class="nd-small nd-muted">Now 20.0 °C</span></p></section>
+
+  <button class="nd-tile" aria-pressed="true"><svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.500 9.500 0 0 1 13 0M8.500 16a5 5 0 0 1 7 0M12 19.500h.01"/></svg><span>Wi-Fi<small>Home 5G</small></span></button>
+  <div class="pair">
+    <button class="nd-tile nd-tile--round" aria-pressed="false" aria-label="Bluetooth"><svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg></button>
+    <button class="nd-tile nd-tile--round" aria-pressed="true" aria-label="Torch"><svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4l-3 4v10h-4V11L7 7zM7 7h10M12 14v2"/></svg></button>
+    <button class="nd-tile nd-tile--round" aria-pressed="false" aria-label="Do not disturb"><svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></button>
+  </div>
+
+  <section class="nd-card tall c3"><p class="state"><span class="nd-live"></span>Recording</p><div class="wave" id="wave" aria-hidden="true"></div><p class="foot"><span class="big nd-data">04:31</span><span class="nd-small nd-muted">Interview</span></p></section>
+
+  <section class="nd-card tall c4"><p class="foot" style="margin:0"><span>Sleep</span><span class="nd-small nd-muted">1 dot = 1 hour</span></p><div class="sleep" id="sleep"></div></section>
+
+  <section class="nd-card steps"><p class="foot" style="margin:0"><span class="big">6,400 steps</span><span class="nd-small nd-muted">1,600 to go</span></p><div class="nd-meter" role="meter" aria-label="Steps" aria-valuemin="0" aria-valuemax="8000" aria-valuenow="6400" style="--segments:40;--value:.8"></div></section>
+</main>
+<script type="module" src="../nothing-design/assets/glyph-matrix.js"></script>
+<script>
+  document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") ?? "dark";
+  const at = (a, r) => [113 + r * Math.cos(a), 113 + r * Math.sin(a)].map((n) => n.toFixed(1));
+  let d = ""; const N = 49, now = 30;
+  for (let i = 0; i < N; i++) {
+    const a = (135 + 270 * i / (N - 1)) * Math.PI / 180, on = i <= now, [x, y] = at(a, 108), [u, v] = at(a, i === now ? 78 : 94);
+    d += `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="var(--nd-${on ? "text-strong" : "outline"})" stroke-width="${i === now ? 4 : 2}" stroke-linecap="round"/>`;
+  }
+  document.getElementById("dial").innerHTML = d + `<text x="113" y="128" text-anchor="middle" fill="var(--nd-text-strong)" font-size="46" font-weight="500" letter-spacing="-1.500">21.5°</text>`;
+  document.getElementById("wave").innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="height:${(8 + 88 * Math.abs(Math.sin(i * .9) * Math.sin(i * .23 + .3))).toFixed()}%"></i>`).join("");
+  document.getElementById("sleep").innerHTML = [["M", 7], ["T", 6], ["W", 8], ["T", 5], ["F", 7], ["S", 9], ["S", 8]].map(([n, h]) => `<div class="${h === 9 ? "top" : ""}">${"<b></b>".repeat(h)}<span class="nd-label">${n}</span></div>`).join("");
+</script>
+</body></html>

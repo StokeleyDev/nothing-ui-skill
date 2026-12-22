@@ -1,22 +1,87 @@
 # Nothing UI Skill
 
-An agent skill for designing, building and reviewing interfaces in the visual language of
-Nothing: monochrome, dot-matrix, instrument-like. Works with Claude Code, Google
-Antigravity and other agents that read `SKILL.md`.
+Teach your coding agent to design like Nothing: monochrome, dot-matrix, built like an
+instrument. Works with Claude Code, Google Antigravity and other agents that read `SKILL.md`.
 
-![Voice recorder example: dark theme, large dot-matrix timer, Russian interface](preview.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/board-light.png">
+  <img src="docs/board-dark.png" alt="Widget board: dot-matrix clock, battery on a 489-dot matrix, heating dial, quick toggles, step meter, live recording and a sleep chart made of dots" width="100%">
+</picture>
 
-## What is inside
+<sub>Built with the skill's own CSS and components. The picture follows your GitHub theme.
+Source: [docs/board.html](docs/board.html)</sub>
 
-- **Three editions**: Classic (Nothing OS 1-4), OS 5 (frosted layers) and Store (nothing.tech).
-- **Cyrillic that works**: Geist and Geist Mono for text, Handjet for dot-matrix words, Doto for digits.
-- **CSS kit**: tokens and components, dark and light, with contrast checked against WCAG AA.
-- **`<glyph-matrix>`**: a dependency-free circular dot display, 25x25 or 13x13.
-- **Checker**: finds weak contrast, shadows, tiny text, fonts without Cyrillic and more.
-- **Platform notes**: web, React and Tailwind, Jetpack Compose, SwiftUI, Glyph Matrix SDK.
+[Install](#install) · [Three editions](#three-editions) · [Components](#components) · [Checker](#checker) · [Cyrillic](#cyrillic-that-works)
 
-The web kit has been tested in a browser. The Compose, SwiftUI and Tailwind snippets have
-not been compiled yet; reports are welcome.
+## Try asking
+
+```text
+Restyle this dashboard in Nothing style
+Build a pomodoro timer, Nothing OS 5 look
+Review this screen against the Nothing design skill
+```
+
+The agent picks an edition, decides what the screen is for, builds it in dark and light,
+then checks its own work.
+
+## Three editions
+
+<img src="docs/editions.png" alt="Three screens side by side: a black focus timer, a music player on frosted glass over a sunset, and a white product page for a dot clock" width="100%">
+
+| Classic | OS 5 | Store |
+|---|---|---|
+| Nothing OS 1-4. Flat black, dot numerals, red only for what is live | Nothing OS 5.0. Frosted layers over your content | nothing.tech. White canvas, small radii, mono capitals |
+| Apps, dashboards, tools | Players, home screens, personal apps | Landing and product pages |
+
+## Components
+
+| Part | What you get |
+|---|---|
+| `<glyph-matrix>` | Circular dot display, 25x25 or 13x13: progress, digits, bitmaps or your own drawing function |
+| `.nd-meter` | Segmented meter that fills in whole blocks |
+| `.nd-tile` | Quick toggles as pills and circles |
+| `.nd-num`, `.nd-dot` | Dot-matrix digits and words |
+| Controls | Buttons, switch, segmented control, text field, rows, frosted panel |
+
+No dependencies. Focus rings, reduced motion and high-contrast mode are included.
+
+```html
+<glyph-matrix size="25" progress="0.68" label="Battery 68 %"></glyph-matrix>
+```
+
+There is also written guidance for React and Tailwind, Jetpack Compose, SwiftUI and real
+Glyph Matrix toys. The web kit has been tested in a browser. The Compose, SwiftUI and
+Tailwind snippets have not been compiled yet; reports are welcome.
+
+## Checker
+
+Finds what usually goes wrong, before you do. Needs Node.js, no packages.
+
+```sh
+node nothing-design/scripts/check.mjs path/to/your/ui
+```
+
+```text
+ERROR card.html:3  Shadow. Separate with tone or an outline.
+ERROR card.html:4  Doto has no Cyrillic, but the interface does (card.html:6). Use Geist, Geist Mono and Handjet.
+ERROR card.html:6  Icon button without an accessible name.
+WARN  card.html:5  Text under 12px.
+WARN  card.html:5  Text contrast 3.66:1, needs 4.5 (3 if large).
+
+1 file(s): 3 error(s), 2 warning(s).
+```
+
+## Cyrillic that works
+
+Doto, Space Grotesk and Space Mono have no Cyrillic letters, so Russian text silently drops
+to a system font. The skill picks fonts that cover it, and the checker catches the mistake.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/cyrillic-light.png">
+  <img src="docs/cyrillic-dark.png" alt="The same Russian word twice: in a heavy system font when only Doto is set, and in round dots with this skill" width="100%">
+</picture>
+
+A complete Russian screen: [recorder.html](nothing-design/examples/recorder.html).
 
 ## Install
 
@@ -27,20 +92,8 @@ Copy the `nothing-design` folder into your agent's skills folder:
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 | Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` |
 
-Then start a new chat and ask for it by name: "make this in Nothing style" or
-"сделай в стиле Nothing". It does not activate for generic design requests.
-
-## Checker
-
-Needs Node.js, no packages:
-
-```sh
-node nothing-design/scripts/check.mjs path/to/your/ui
-```
-
-## Example
-
-Open [`nothing-design/examples/recorder.html`](nothing-design/examples/recorder.html) in a browser.
+Then start a new chat and mention Nothing: "make this in Nothing style" or "сделай в стиле
+Nothing". Generic design requests do not activate it.
 
 ## Credits
 
