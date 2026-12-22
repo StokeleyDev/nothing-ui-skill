@@ -1,0 +1,244 @@
+/* Nothing Design 4: tokens and components.
+   Theme: follows the system, or set data-theme="dark|light" on <html>.
+   Edition: Classic by default, or data-edition="os5|store" on <html>. */
+
+:root {
+  color-scheme: dark;
+  --nd-bg: #000000;
+  --nd-surface: #111111;
+  --nd-raised: #1A1A1A;
+  --nd-line: #2A2A2A;
+  --nd-outline: #6E6E6E;
+  --nd-text-strong: #FFFFFF;
+  --nd-text: #E8E8E8;
+  --nd-text-muted: #999999;
+  --nd-text-disabled: #666666;
+  --nd-accent: #D71921;
+  --nd-accent-text: #F0444A;
+  --nd-good: #4A9E5C;
+  --nd-warn: #D4A843;
+
+  --nd-sans: "Geist", system-ui, sans-serif;
+  --nd-mono: "Geist Mono", ui-monospace, monospace;
+  --nd-dot-num: "Doto", "Geist Mono", monospace;
+  --nd-dot-word: "Doto", "Handjet", monospace;
+
+  --nd-hero: clamp(4.5rem, 18vw, 10rem);
+  --nd-title: clamp(1.75rem, 5vw, 2.5rem);
+  --nd-heading: 1.25rem;
+  --nd-body: 1rem;
+  --nd-small: 0.875rem;
+  --nd-label: 0.75rem;
+
+  --nd-r-tile: 24px;
+  --nd-r-small: 16px;
+  --nd-r-field: 12px;
+  --nd-r-control: 999px;
+
+  --nd-ease: cubic-bezier(.2, 0, 0, 1);
+  --nd-fast: 120ms;
+  --nd-slow: 240ms;
+}
+
+/* Keep the two light blocks identical. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --nd-bg: #F5F5F5;
+    --nd-surface: #FFFFFF;
+    --nd-raised: #F0F0F0;
+    --nd-line: #DEDEDE;
+    --nd-outline: #808080;
+    --nd-text-strong: #000000;
+    --nd-text: #1A1A1A;
+    --nd-text-muted: #666666;
+    --nd-text-disabled: #999999;
+    --nd-accent: #D71921;
+    --nd-accent-text: #C4161D;
+    --nd-good: #2E7A40;
+    --nd-warn: #8A6410;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --nd-bg: #F5F5F5;
+  --nd-surface: #FFFFFF;
+  --nd-raised: #F0F0F0;
+  --nd-line: #DEDEDE;
+  --nd-outline: #808080;
+  --nd-text-strong: #000000;
+  --nd-text: #1A1A1A;
+  --nd-text-muted: #666666;
+  --nd-text-disabled: #999999;
+  --nd-accent: #D71921;
+  --nd-accent-text: #C4161D;
+  --nd-good: #2E7A40;
+  --nd-warn: #8A6410;
+}
+
+:root[data-edition="store"] {
+  --nd-r-tile: 8px;
+  --nd-r-small: 8px;
+  --nd-r-field: 6px;
+  --nd-r-control: 6px;
+}
+:root[data-edition="store"][data-theme="light"] { --nd-bg: #FFFFFF; }
+
+/* Base: put .nd on <body> or on any container. */
+.nd {
+  background: var(--nd-bg);
+  color: var(--nd-text);
+  font: 400 var(--nd-body)/1.5 var(--nd-sans);
+  -webkit-text-size-adjust: 100%;
+}
+body.nd { margin: 0; min-height: 100dvh; }
+.nd, .nd *, .nd *::before, .nd *::after { box-sizing: border-box; }
+.nd :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
+.nd :where(ul, ol) { list-style: none; }
+.nd :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.nd :where(a) { color: inherit; text-underline-offset: .2em; }
+.nd :focus-visible { outline: 2px solid var(--nd-text-strong); outline-offset: 3px; }
+
+/* Type */
+.nd-title { font-size: var(--nd-title); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; color: var(--nd-text-strong); text-wrap: balance; }
+.nd-heading { font-size: var(--nd-heading); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; color: var(--nd-text-strong); }
+.nd-small { font-size: var(--nd-small); }
+.nd-muted { color: var(--nd-text-muted); }
+.nd-label { font: 400 var(--nd-label)/1.35 var(--nd-mono); color: var(--nd-text-muted); }
+.nd-label--caps { text-transform: uppercase; letter-spacing: .04em; }
+.nd-data { font-family: var(--nd-mono); font-variant-numeric: tabular-nums; }
+
+/* Dot-matrix: .nd-num for digits (every language), .nd-dot for words. */
+.nd-num, .nd-dot { color: var(--nd-text-strong); line-height: .9; letter-spacing: 0; }
+.nd-num { font-family: var(--nd-dot-num); font-weight: 800; font-variation-settings: "ROND" 100; font-variant-numeric: tabular-nums; }
+.nd-dot { font-family: var(--nd-dot-word); font-weight: 800; font-variation-settings: "ROND" 100; }
+.nd-dot:lang(ru), .nd-dot:lang(uk), .nd-dot:lang(be), .nd-dot:lang(bg), .nd-dot:lang(sr),
+.nd-dot:lang(kk), .nd-dot:lang(el), .nd-dot:lang(he), .nd-dot:lang(ar), .nd-dot:lang(hy) {
+  font-family: "Handjet", var(--nd-mono);
+  font-weight: 300;
+  font-variation-settings: "ELSH" 8, "ELGR" 1;
+}
+.nd-hero { font-size: var(--nd-hero); }
+
+/* Surfaces */
+.nd-card { background: var(--nd-surface); border-radius: var(--nd-r-tile); padding: 20px; }
+[data-edition="store"] .nd-card { border: 1px solid var(--nd-line); }
+
+.nd-frost { background: var(--nd-surface); border: 1px solid var(--nd-line); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-edition="os5"] .nd-frost {
+    --nd-text-muted: var(--nd-text); /* muted grey fails contrast over bright content */
+    background: color-mix(in srgb, var(--nd-surface) 72%, transparent);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-edition="os5"] .nd-frost { background: var(--nd-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Buttons */
+.nd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 24px;
+  border: 1px solid var(--nd-outline); border-radius: var(--nd-r-control);
+  background: transparent; color: var(--nd-text-strong);
+  font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: background-color var(--nd-fast) var(--nd-ease), border-color var(--nd-fast) var(--nd-ease);
+}
+.nd-btn:hover { border-color: var(--nd-text-strong); }
+.nd-btn:active { background: var(--nd-raised); }
+.nd-btn--primary { background: var(--nd-text-strong); border-color: var(--nd-text-strong); color: var(--nd-bg); }
+.nd-btn--primary:hover { background: var(--nd-text); border-color: var(--nd-text); }
+.nd-btn--primary:active { background: var(--nd-text-muted); border-color: var(--nd-text-muted); }
+.nd-btn--quiet { border-color: transparent; }
+.nd-btn--quiet:hover { background: var(--nd-raised); border-color: transparent; }
+.nd-btn--danger { border-color: var(--nd-accent-text); color: var(--nd-accent-text); }
+.nd-btn--round { width: 56px; height: 56px; padding: 0; border-radius: 50%; flex: none; }
+.nd-btn:disabled { border-color: var(--nd-line); background: transparent; color: var(--nd-text-disabled); cursor: not-allowed; }
+[data-edition="store"] .nd-btn { min-height: 44px; padding: 8px 16px; font: 500 var(--nd-label)/1.2 var(--nd-mono); text-transform: uppercase; }
+
+/* Icons: inline SVG on a 24px box */
+.nd-icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Quick tile: <button class="nd-tile" aria-pressed="true"> */
+.nd-tile {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 72px; padding: 12px 20px; text-align: start;
+  border: 1px solid transparent; border-radius: var(--nd-r-control);
+  background: var(--nd-surface); color: var(--nd-text); cursor: pointer;
+  transition: background-color var(--nd-fast) var(--nd-ease), color var(--nd-fast) var(--nd-ease);
+}
+.nd-tile:hover { border-color: var(--nd-outline); }
+.nd-tile[aria-pressed="true"] { background: var(--nd-tint, var(--nd-text-strong)); color: var(--nd-on-tint, var(--nd-bg)); }
+.nd-tile--round { width: 72px; height: 72px; padding: 0; justify-content: center; border-radius: 50%; }
+
+/* Switch: <input type="checkbox" role="switch" class="nd-switch"> */
+.nd-switch {
+  appearance: none; position: relative; flex: none; margin: 0;
+  width: 56px; height: 32px; border: 1px solid var(--nd-outline); border-radius: 999px;
+  background: transparent; cursor: pointer;
+  transition: background-color var(--nd-fast) var(--nd-ease);
+}
+.nd-switch::before {
+  content: ""; position: absolute; top: 5px; left: 5px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--nd-text-muted);
+  transition: transform var(--nd-fast) var(--nd-ease), background-color var(--nd-fast) var(--nd-ease);
+}
+.nd-switch::after { content: ""; position: absolute; inset: -8px; }
+.nd-switch:checked { background: var(--nd-text-strong); border-color: var(--nd-text-strong); }
+.nd-switch:checked::before { transform: translateX(24px); background: var(--nd-bg); }
+.nd-switch:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Segmented control: <fieldset class="nd-segments"><label><input type="radio"><span>… */
+.nd-segments { display: flex; margin: 0; padding: 3px; min-width: 0; border: 1px solid var(--nd-outline); border-radius: var(--nd-r-control); }
+.nd-segments label { position: relative; flex: 1; cursor: pointer; }
+.nd-segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nd-segments span {
+  display: grid; place-items: center; min-height: 44px; padding: 4px 14px;
+  border-radius: inherit; color: var(--nd-text-muted); font-size: var(--nd-small); text-align: center;
+  transition: background-color var(--nd-fast) var(--nd-ease), color var(--nd-fast) var(--nd-ease);
+}
+.nd-segments label { border-radius: var(--nd-r-control); }
+.nd-segments input:checked + span { background: var(--nd-text-strong); color: var(--nd-bg); }
+.nd-segments input:focus-visible + span { outline: 2px solid var(--nd-text-strong); outline-offset: 5px; }
+
+/* Text field */
+.nd-field { display: grid; gap: 8px; }
+.nd-field :where(input, select, textarea) {
+  width: 100%; min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--nd-outline); border-radius: var(--nd-r-field); background: var(--nd-surface);
+}
+.nd-field :where(input, select, textarea):focus { border-color: var(--nd-text-strong); }
+.nd-field [aria-invalid="true"] { border-color: var(--nd-accent-text); }
+.nd-field ::placeholder { color: var(--nd-text-muted); opacity: 1; }
+.nd-error { color: var(--nd-accent-text); font-size: var(--nd-small); }
+
+/* Rows */
+.nd-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 10px 0; }
+.nd-rows > * + * { border-top: 1px solid var(--nd-line); }
+
+/* Segmented meter: style="--value:.6; --segments:20", value rounded to a segment */
+.nd-meter {
+  --value: 0; --segments: 20;
+  height: 16px; position: relative; background: var(--nd-line);
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 0 / calc((100% + 3px) / var(--segments)) 100%;
+  mask: linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 0 / calc((100% + 3px) / var(--segments)) 100%;
+}
+.nd-meter::before { content: ""; position: absolute; inset: 0 auto 0 0; width: clamp(0px, (100% + 3px) * var(--value) - 3px, 100%); background: var(--nd-text-strong); }
+
+/* Live dot: pair with a word */
+.nd-live { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--nd-accent); animation: nd-blink 1.6s steps(1) infinite; }
+@keyframes nd-blink { 60% { opacity: .25; } }
+
+glyph-matrix { display: block; aspect-ratio: 1; width: 100%; max-width: 280px; color: var(--nd-text-strong); }
+
+.nd-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nd *, .nd *::before, .nd *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .nd-meter::before, .nd-live, .nd-switch::before { forced-color-adjust: none; background: CanvasText; }
+  .nd-segments input:checked + span, .nd-tile[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

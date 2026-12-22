@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Диктофон</title>
+<!-- Sentence: the user comes here to know the recording is running, so they first see the
+     elapsed time; the one Nothing moment is that dot-matrix timer. Red = recording now. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,400..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="../assets/nothing.css">
+<style>
+  .app { max-width: 1180px; margin: 0 auto; padding: 24px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .now { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .state { display: flex; align-items: center; gap: 10px; min-height: 24px; margin-top: 8px; }
+  .time { margin: 56px 0 24px -.04em; font-size: clamp(4.5rem, 29vw, 13rem); white-space: nowrap; }
+  .level { display: flex; align-items: center; gap: 2px; height: 72px; overflow: hidden; }
+  .level i { flex: 1; min-width: 1px; max-width: 5px; height: 4px; border-radius: 9px; background: var(--nd-text-muted); }
+  .controls { display: flex; align-items: center; gap: 12px; margin: 40px 0; }
+  .controls .main { min-width: 168px; min-height: 56px; }
+  .library { display: grid; gap: 32px; align-content: start; }
+  .library h2 { margin-bottom: 8px; }
+  .rec { width: 100%; border: 0; background: none; text-align: start; cursor: pointer; }
+  .rec:hover .name { text-decoration: underline; text-underline-offset: .2em; }
+  .rec .name { display: block; color: var(--nd-text-strong); }
+  .storage { display: grid; gap: 12px; }
+  .storage p { display: flex; justify-content: space-between; gap: 16px; }
+  @media (min-width: 900px) {
+    .app { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 80px; padding: 56px 48px; }
+    .time { margin-top: 96px; }
+  }
+</style>
+</head>
+<body class="nd">
+<main class="app">
+  <section class="now" aria-labelledby="t">
+    <h1 id="t" class="nd-title">Интервью с Анной</h1>
+    <p class="state nd-muted" role="status"><span class="nd-live" id="live"></span><span id="state">Идёт запись</span></p>
+    <p class="nd-num time" id="time" role="timer" aria-label="Длительность записи">04:27</p>
+    <div class="level" id="level" aria-hidden="true"></div>
+    <div class="controls">
+      <button class="nd-btn nd-btn--primary main" id="toggle">Пауза</button>
+      <button class="nd-btn nd-btn--round" id="mark" aria-label="Поставить метку">
+        <svg class="nd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4.5L18 13H6"/></svg>
+      </button>
+      <span class="nd-label" id="marks" role="status">2 метки</span>
+    </div>
+    <fieldset class="nd-segments">
+      <legend class="nd-sr">Качество записи</legend>
+      <label><input type="radio" name="q" checked><span>Речь</span></label>
+      <label><input type="radio" name="q"><span>Музыка</span></label>
+      <label><input type="radio" name="q"><span>Без сжатия</span></label>
+    </fieldset>
+  </section>
+
+  <aside class="library" aria-label="Записи и память">
+    <div>
+      <h2 class="nd-heading">Записи</h2>
+      <ul class="nd-rows">
+        <li><button class="nd-row rec"><span><span class="name">Планёрка, понедельник</span><span class="nd-small nd-muted">Вчера, 10:02</span></span><span class="nd-data nd-small">38:14</span></button></li>
+        <li><button class="nd-row rec"><span><span class="name">Идея для вступления</span><span class="nd-small nd-muted">18 декабря</span></span><span class="nd-data nd-small">00:52</span></button></li>
+        <li><button class="nd-row rec"><span><span class="name">Лекция по акустике</span><span class="nd-small nd-muted">15 декабря</span></span><span class="nd-data nd-small">1:24:30</span></button></li>
+      </ul>
+    </div>
+    <div class="nd-card storage">
+      <p><span>Память</span><span class="nd-data">41 из 64 ГБ</span></p>
+      <div class="nd-meter" role="meter" aria-label="Занято памяти" aria-valuemin="0" aria-valuemax="64" aria-valuenow="41" style="--segments:32;--value:.65625"></div>
+      <p class="nd-small nd-muted">Хватит ещё примерно на 390 часов речи</p>
+    </div>
+    <label class="nd-row"><span>Убирать фоновый шум<br><span class="nd-small nd-muted">Применится к новым записям</span></span><input class="nd-switch" type="checkbox" role="switch" checked></label>
+  </aside>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let sec = 267, on = true, marks = 2;
+  const plural = new Intl.PluralRules("ru");
+  const bars = Array.from({ length: 72 }, () => $("level").appendChild(document.createElement("i")));
+  const levels = bars.map((_, i) => 8 + Math.abs(Math.sin(i * .7) * Math.sin(i * .19)) * 60);
+  const paint = () => bars.forEach((b, i) => { b.style.height = levels[i] + "px"; });
+  paint();
+  setInterval(() => {
+    if (!on) return;
+    sec++;
+    $("time").textContent = [sec / 60, sec % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
+  }, 1000);
+  setInterval(() => {
+    if (!on || still.matches || document.hidden) return;
+    levels.shift(); levels.push(8 + Math.random() ** 2 * 60); paint();
+  }, 90);
+  $("toggle").onclick = () => {
+    on = !on;
+    $("toggle").textContent = on ? "Пауза" : "Продолжить";
+    $("state").textContent = on ? "Идёт запись" : "На паузе";
+    $("live").hidden = !on;
+    $("live").style.display = on ? "" : "none";
+  };
+  $("mark").onclick = () => { marks++; $("marks").textContent = `${marks} ${{ one: "метка", few: "метки" }[plural.select(marks)] ?? "меток"}`; };
+</script>
+</body>
+</html>
