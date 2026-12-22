@@ -63,12 +63,13 @@ export class GlyphMatrix extends Base {
     else this.draw(() => 0);
   }
 
-  // Fills from the bottom, LED by LED.
+  // Fills whole rows from the bottom: the row count whose area is closest to p.
   #progress(p) {
-    const order = [...this.leds].sort((a, b) => b.y - a.y || a.x - b.x);
-    const lit = new Set(order.slice(0, Math.round(order.length * Math.min(1, Math.max(0, p)))));
-    const key = new Set([...lit].map((l) => l.y * this.n + l.x));
-    this.draw((x, y) => key.has(y * this.n + x));
+    const goal = this.leds.length * Math.min(1, Math.max(0, p));
+    const count = (rows) => this.leds.filter((l) => l.y >= this.n - rows).length;
+    let best = 0;
+    for (let rows = 1; rows <= this.n; rows++) if (Math.abs(count(rows) - goal) < Math.abs(count(best) - goal)) best = rows;
+    this.draw((x, y) => y >= this.n - best);
   }
 
   #text(text) {

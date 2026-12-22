@@ -37,7 +37,7 @@ const add = (level, file, line, msg) => found.push({ level, file, line, msg });
 let cyr = null, latinOnly = null, cyrFont = false, motion = null, reduced = false;
 
 const RULES = [
-  ["ERROR", /(?:box|text)-shadow\s*:\s*(?!none|0\s*[;}]|unset|initial|inherit)|drop-shadow\(|boxShadow\s*:\s*["'`](?!none)/i, "Shadow. Separate with tone or an outline."],
+  ["ERROR", /(?:box|text)-shadow\s*:(?!\s*(?:none|0\s*[;}]|unset|initial|inherit))|drop-shadow\(|boxShadow\s*:\s*["'`](?!none)/i, "Shadow. Separate with tone or an outline."],
   ["ERROR", /\b(?:drop-)?shadow-(?:sm|md|lg|xl|2xl)\b/, "Tailwind shadow. Remove it."],
   ["ERROR", /background(?:-image)?\s*:[^;]*(?<!repeating-)(?:linear|conic)-gradient\(|\bbg-(?:gradient|linear)-to-/i, "Decorative gradient. Use a flat tone."],
   ["ERROR", /cubic-bezier\(\s*[\d.]+\s*,\s*(?:-|1\.[1-9]|[2-9])|cubic-bezier\([^)]*,\s*(?:-|1\.\d*[1-9]|[2-9])[\d.]*\s*\)|animate-bounce/i, "Bouncing motion. Use cubic-bezier(.2,0,0,1) or steps()."],
@@ -92,7 +92,7 @@ for (const file of files) {
 }
 
 if (cyr && latinOnly && !cyrFont) add("ERROR", latinOnly.file, latinOnly.line, `${latinOnly.font} has no Cyrillic, but the interface does (${cyr.file}:${cyr.line}). Use Geist, Geist Mono and Handjet.`);
-else if (cyr && latinOnly) add("WARN", latinOnly.file, latinOnly.line, `${latinOnly.font} has no Cyrillic. Confirm it is used only for digits and Latin text.`);
+else if (cyr && latinOnly) add("WARN", latinOnly.file, latinOnly.line, `${latinOnly.font} has no Cyrillic. Confirm it is used only for Latin text.`);
 if (motion && !reduced) add("ERROR", motion.file, motion.line, "Animation without prefers-reduced-motion handling.");
 
 found.sort((a, b) => a.level.localeCompare(b.level) || a.file.localeCompare(b.file) || a.line - b.line);

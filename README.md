@@ -51,8 +51,9 @@ No dependencies. Focus rings, reduced motion and high-contrast mode are included
 ```
 
 There is also written guidance for React and Tailwind, Jetpack Compose, SwiftUI and real
-Glyph Matrix toys. The web kit has been tested in a browser. The Compose, SwiftUI and
-Tailwind snippets have not been compiled yet; reports are welcome.
+Glyph Matrix toys. The web kit has been tested in a browser and the Tailwind snippet
+builds with Tailwind 4.3. The Compose and SwiftUI snippets have not been compiled yet;
+reports are welcome.
 
 ## Checker
 
@@ -103,7 +104,8 @@ by Dominik Martin (MIT). Version 4 is a rewrite that keeps part of the original 
 ideas.
 
 Not affiliated with or endorsed by Nothing Technology Limited. Nothing's proprietary fonts
-and logos are not included; Tick Dots is inspired by that style and is not a Nothing font. Colours, sizes and timings are not official values.
+and logos are not included; Tick Dots is inspired by that style and is not a Nothing font.
+Colours, sizes and timings are not official values.
 
 ## License
 

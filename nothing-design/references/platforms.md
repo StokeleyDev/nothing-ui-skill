@@ -79,8 +79,8 @@ the dot numeral rendered to a bitmap because Glance has no custom fonts; give it
 
 ## SwiftUI
 
-Add fonts to the target and `UIAppFonts`, with `assets/tick-dots.ttf` for numerals. Put colours in the asset catalog with Any and
-Dark variants, using the foundations table. Scale with Dynamic Type:
+Add fonts to the target and `UIAppFonts`, with `assets/tick-dots.ttf` for numerals. Put
+colours in the asset catalog with Any and Dark variants, using the foundations table. Scale with Dynamic Type:
 
 ```swift
 Text("04:27")
