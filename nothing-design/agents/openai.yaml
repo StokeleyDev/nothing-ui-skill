@@ -1,0 +1,10 @@
+interface:
+  display_name: "Nothing Design"
+  short_description: "Monochrome, dot-matrix interfaces in Nothing style"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#000000"
+  default_prompt: "Use $nothing-design to design this screen in Nothing style."
+
+policy:
+  allow_implicit_invocation: true

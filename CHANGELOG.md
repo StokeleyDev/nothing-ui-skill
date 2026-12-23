@@ -2,6 +2,12 @@
 
 Versions follow `metadata.version` in [SKILL.md](nothing-design/SKILL.md).
 
+## 4.4.0 (2026-12-23)
+
+### Added
+- Codex support: a name, description, icon and starter prompt in `agents/openai.yaml`, and
+  install steps in the README. The skill itself is the same for every agent.
+
 ## 4.3.0 (2026-12-23)
 
 ### Added

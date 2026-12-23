@@ -9,7 +9,7 @@ description: >-
   Glyph Matrix toys, including Cyrillic interfaces. Do not use for generic UI or design
   requests that never mention Nothing.
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 
 # Nothing Design
@@ -132,6 +132,7 @@ fonts to load, and the Nothing moment in a sentence or two.
 - [assets/nothing.css](assets/nothing.css): tokens and components, all editions, dark and light
 - `assets/tick-dots.woff2`, `.ttf`: the dot-matrix digit font, original and free to ship
 - [assets/glyph-matrix.js](assets/glyph-matrix.js): dependency-free `<glyph-matrix>` element
+- `agents/openai.yaml`, `assets/icon.svg`: how the skill appears in Codex; not needed for design work
 - Examples, one per kind of screen. They show the level of finish, **not a layout to reuse**:
   - [examples/recorder.html](examples/recorder.html): instrument, Classic, Russian
   - [examples/dashboard.html](examples/dashboard.html): tiles with actions, Classic

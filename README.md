@@ -105,9 +105,18 @@ or clone this repository. Copy the `nothing-design` folder into your agent's ski
 |---|---|---|
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 | Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+
+In Codex you can also ask the built-in installer, which uses `~/.codex/skills/`. Pick one of
+the two folders, or the skill shows up twice:
+
+```text
+$skill-installer install https://github.com/StokeleyDev/nothing-ui-skill/tree/main/nothing-design
+```
 
 Then start a new chat and mention Nothing: "make this in Nothing style" or "сделай в стиле
-Nothing". Generic design requests do not activate it.
+Nothing". Generic design requests do not activate it. In Codex you can also call it by name:
+`$nothing-design`.
 
 What changed between versions: [CHANGELOG.md](CHANGELOG.md).
 
