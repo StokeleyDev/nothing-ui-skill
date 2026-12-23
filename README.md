@@ -98,7 +98,8 @@ Complete pages with working controls. Open them in a browser, or read the source
 
 ## Install
 
-Copy the `nothing-design` folder into your agent's skills folder:
+Download the zip from the [latest release](https://github.com/StokeleyDev/nothing-ui-skill/releases/latest),
+or clone this repository. Copy the `nothing-design` folder into your agent's skills folder:
 
 | Agent | All projects | One project |
 |---|---|---|
@@ -107,6 +108,8 @@ Copy the `nothing-design` folder into your agent's skills folder:
 
 Then start a new chat and mention Nothing: "make this in Nothing style" or "сделай в стиле
 Nothing". Generic design requests do not activate it.
+
+What changed between versions: [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
