@@ -78,6 +78,10 @@ WARN  card.html:5  Text contrast 3.66:1, needs 4.5 (3 if large).
 Doto, Space Grotesk and Space Mono have no Cyrillic letters, so Russian text silently drops
 to a system font. The skill picks fonts that cover it, and the checker catches the mistake.
 
+Russian labels also run long. The skill includes [short terms and shortening
+rules](nothing-design/references/russian.md), so text fits its button and still reads clearly:
+"Add to bag" becomes «В корзину», not «Добавить в корзину».
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/cyrillic-light.png">
   <img src="docs/cyrillic-dark.png" alt="The same Russian word twice: in a heavy system font when only Doto is set, and in round dots with this skill" width="100%">

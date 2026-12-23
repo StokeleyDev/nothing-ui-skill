@@ -9,7 +9,7 @@ description: >-
   Glyph Matrix toys, including Cyrillic interfaces. Do not use for generic UI or design
   requests that never mention Nothing.
 metadata:
-  version: "4.2.2"
+  version: "4.3.0"
 ---
 
 # Nothing Design
@@ -26,7 +26,8 @@ All paths below are relative to this file's folder.
    the choice in one line and continue.
 3. **Check the script of the copy.** Cyrillic, Greek or any non-Latin text changes the
    fonts. Doto, Space Grotesk and Space Mono have **no Cyrillic**. See
-   [foundations](references/foundations.md#type).
+   [foundations](references/foundations.md#type). For Russian copy also read
+   [russian](references/russian.md): short terms and how to make text fit.
 4. **Write the screen's sentence** before code: "The user comes here to ___, so the first
    thing they see is ___, and the one Nothing moment is ___." If you cannot fill it in,
    the design is not ready.
@@ -126,6 +127,7 @@ fonts to load, and the Nothing moment in a sentence or two.
 - [references/foundations.md](references/foundations.md): type and scripts, colour, space, shape, material, motion, icons, provenance
 - [references/components.md](references/components.md): controls, data display, overlays, states
 - [references/patterns.md](references/patterns.md): layouts per screen type, copy
+- [references/russian.md](references/russian.md): short interface terms, shortening rules, plurals
 - [references/platforms.md](references/platforms.md): web, Tailwind, Compose, SwiftUI, Glyph Matrix SDK
 - [assets/nothing.css](assets/nothing.css): tokens and components, all editions, dark and light
 - `assets/tick-dots.woff2`, `.ttf`: the dot-matrix digit font, original and free to ship

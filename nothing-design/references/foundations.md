@@ -46,7 +46,7 @@ Google. Before using any other font, confirm it covers the copy's script.
 - Set units smaller and in the text face: `04:27`, `68 %`, `21.5 °C`. Use the locale's
   separators: Russian writes `21,5 °C` and `1 240 ₽` with non-breaking spaces.
 - Russian runs 15-30% longer than English. Let labels wrap or shorten the wording; do not
-  shrink the type.
+  shrink the type. Short terms and shortening rules: [russian](russian.md).
 - Expose dot-matrix text as real text. If it is drawn as graphics, give it an accessible name.
 
 ## Colour
